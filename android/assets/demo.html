@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>自动化体验</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f8ff;color:#15234b;font-family:system-ui}main{max-width:540px;margin:auto;padding:26px 22px}small{color:#3656df;font-weight:700;letter-spacing:2px}h1{font-size:26px;margin:13px 0}p{font-size:14px;color:#63718e;line-height:1.7}section{padding:20px;background:#fff;border:1px solid #e7ebf8;border-radius:22px;margin:20px 0}input,select,button{font:inherit;width:100%;border-radius:13px;padding:13px;margin:7px 0 16px;background:#f4f6ff;color:#102353;border:1px solid #e7ebf8}label{font-size:14px;font-weight:bold}button{background:#3452e9;color:white;border:none;margin:3px 0;font-size:15px;font-weight:600}#output{display:block;font-weight:bold;color:#047b64;line-height:1.6}#run{background:#ddf8ef;color:#087d65}a{display:block;text-align:center;margin:16px;color:#3555da;text-decoration:none;font-size:14px}</style>
+</head><body><main><small>ORBIT &nbsp; / &nbsp; LAB</small>
+<h1>试试让浏览器动起来</h1><p>用同一套网页控制引擎，自动填写、选择和生成卡片。演示仅在本机运行，不需要 API 密钥。</p>
+<button id="run" onclick="location.href='https://orbit.invalid/run'">运行本地演示 →</button>
+<section><label for="name">旅行目的地</label><input id="name" placeholder="例如，郑州" maxlength="48" autocomplete="off">
+<label for="days">行程时长</label><select id="days"><option value="1">一天</option><option value="2">两天</option><option value="3">三天</option></select>
+<button id="make" onclick="render()">生成旅行卡片</button><p id="output" role="status" aria-live="polite"></p>
+</section><a href="/">回到起始页</a></main><script>
+function render(){let city=document.getElementById('name').value;document.getElementById('output').textContent=city?'已生成 · '+city+' · '+document.getElementById('days').selectedOptions[0].text+'行程':'请先填写目的地'}
+</script></body></html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f8ff"><title>起始页</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f8ff;color:#16213f;margin:0;font-family:system-ui,sans-serif}main{max-width:620px;padding:24px 20px;margin:auto}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between}header{padding:0 3px 18px}header b{font-size:14px;letter-spacing:3px}header span{font-size:11px;color:#707a98}
+.hero{position:relative;isolation:isolate;background:linear-gradient(118deg,#203abb,#355af9 66%,#5b80fc);border-radius:26px;padding:27px 22px 23px;color:white;box-shadow:0 11px 23px #2f4fce1e;overflow:hidden}
+.hero svg{height:100%;width:100%;position:absolute;right:0;top:0;z-index:-1}small{font-weight:600;font-size:11px;letter-spacing:1px;color:#b2ffe5}
+h1{font-size:clamp(24px,7.5vw,34px);line-height:1.23;letter-spacing:-1px;margin:17px 0 23px;font-weight:680}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:#3655e916}.try{border-radius:40px;display:inline-flex;align-items:center;gap:14px;background:#fff;color:#203ec9;font-size:13px;font-weight:650;padding:10px 17px}
+h2{font-size:16px;margin:27px 0 14px}.row{gap:10px;justify-content:flex-start}.row a{flex:1;display:flex;flex-direction:column;align-items:center;padding:14px 0 12px;font-size:12px;gap:8px;font-weight:550;min-width:0}
+.row a,.tips{border-radius:19px;background:white;border:1px solid #e7ebf8}
+i{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;font:700 18px system-ui;background:#eaf0ff;color:#3655ed}
+.tips{margin-top:17px;padding:17px 16px;display:flex;align-items:center;gap:13px}.tips i{background:#dcf8ed;color:#087866;flex-shrink:0}.tips b{font-size:14px}.tips p{font-size:12px;color:#65748e;line-height:1.65;margin:4px 0 0}
+footer{font-size:11px;letter-spacing:.6px;color:#8791ad;text-align:center;margin:22px auto}a:active{opacity:.67}
+</style></head><body><main>
+<header><b>ORBIT</b><span>轨迹浏览器</span></header>
+<section class="hero">
+<svg viewBox="0 0 360 230" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs><radialGradient id="globe" cx=".3" cy=".23" r=".87"><stop stop-color="#c4fff0"/><stop offset=".33" stop-color="#79e8ed"/><stop offset=".7" stop-color="#6092fe"/><stop offset="1" stop-color="#2136ba"/></radialGradient>
+<linearGradient id="ring"><stop stop-color="#a0f6e4"/><stop offset=".9" stop-color="#fff" stop-opacity=".31"/></linearGradient></defs>
+<g transform="translate(307 116) rotate(-44)" fill="none" stroke="#b2c6ff" stroke-width=".75"><ellipse rx="179" ry="78" opacity=".28"/><ellipse rx="146" ry="58" opacity=".6"/><ellipse rx="121" ry="38" stroke="url(#ring)" stroke-width="2"/><circle r="67" fill="url(#globe)" stroke="none"/><path d="M-121 0 A121 38 0 0 0 121 0" stroke="url(#ring)" stroke-width="3"/><circle cx="-114" cy="36" r="7" fill="#b2ffe5" stroke="none"/></g>
+<path d="M217 24q0 9 9 9q-9 0-9 9q0-9-9-9q9 0 9-9" fill="white"/><circle cx="261" cy="205" r="2" fill="#baffe4"/></svg>
+<small>● &nbsp;本地工作空间</small><h1>你来浏览，<br>让 AI 去执行。</h1>
+<a class="try" href="/demo">试用自动填写 <span>↗</span></a></section>
+<h2>常用网站</h2><div class="row">
+<a href="https://github.com/"><i style="color:white;background:#1d273e">&lt;/&gt;</i>GitHub</a>
+<a href="https://www.bing.com/"><i style="color:#008183;background:#d7f6f5">b</i>必应</a>
+<a href="https://www.zhihu.com/"><i>知</i>知乎</a>
+<a href="https://www.bilibili.com/"><i style="color:#de4181;background:#ffeaf3">B</i>哔哩哔哩</a></div>
+<section class="tips"><i>✧</i><div><b>让智能体接手一个标签页</b><p>点底部「助手」配置模型，或用 MCP 连接电脑。点「接管」可随时暂停。</p></div></section>
+<footer>三个独立空间 &nbsp; · &nbsp; 登录状态留在本机</footer>
+</main></body></html>

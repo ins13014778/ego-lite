@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.orbit.browser" android:versionName="0.1.0" android:versionCode="1">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="37"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:name=".App" android:allowBackup="false" android:usesCleartextTraffic="false" android:hardwareAccelerated="true"
+        android:label="轨迹 Orbit" android:icon="@drawable/orbit" android:theme="@style/Orbit" android:enableOnBackInvokedCallback="true">
+        <activity android:name=".MainActivity" android:exported="true" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".MainActivity$Second" android:process=":s2" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".MainActivity$Third" android:process=":s3" android:exported="false" android:configChanges="orientation|screenSize|smallestScreenSize|keyboardHidden|uiMode" android:windowSoftInputMode="adjustResize"/>
+        <provider android:name=".Router" android:authorities="app.orbit.browser.space1" android:exported="false"/>
+        <provider android:name=".Router$Second" android:authorities="app.orbit.browser.space2" android:process=":s2" android:exported="false"/>
+        <provider android:name=".Router$Third" android:authorities="app.orbit.browser.space3" android:process=":s3" android:exported="false"/>
+        <service android:name=".McpService" android:foregroundServiceType="specialUse" android:exported="false" android:stopWithTask="true">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Local user-started MCP listener for interactive browser automation with a notification stop action"/>
+        </service>
+    </application>
+</manifest>

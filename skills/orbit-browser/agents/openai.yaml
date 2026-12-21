@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orbit 安卓浏览器"
+  short_description: "操作已授权的安卓浏览器工作空间，读取网页、填写表单并核实结果"
+  default_prompt: "请用 $orbit-browser 在独立标签页打开我指定的页面并提取要点。"
