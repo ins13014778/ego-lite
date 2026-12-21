@@ -86,6 +86,24 @@ try {
 }
 ```
 
+### 兼容常用的桌面脚本写法
+
+从本目录运行 `node --import ./preload.mjs tests/preload.mjs`。也可将以下内容保存为本地脚本，并以同样的 `--import` 方式执行。只运行自己审阅过的脚本，它们具有本机 Node.js 进程的权限。
+
+```js
+const task = await createTaskSpace('周末计划', { profileId: 2 })
+try {
+  const page = task.page('p1')
+  await page.goto('https://orbit.invalid/demo')
+  await page.waitForSelector('#name')
+  cliLog(await page.snapshot())
+} finally {
+  await task.finish()
+}
+```
+
+这层适配器在所选的固定空间中新建标签页，默认使用「工作」。同一空间的任务共享登录，任务名称和 p1、p2 等标签仅在当前脚本内有效。需要跨进程续接时，使用 `useTaskSpace(2).tabs()` 和实际数字标签 ID。此处的 `task.finish()` 只收起本次脚本新建的页面。直接调用 MCP 的 `finish` 则会关闭本空间所有智能体页面。需要保留结果时，可通过 `task.finish({keep: ['p1']})` 指定。
+
 ## 工具一览
 
 使用 `python3 ../skills/orbit-browser/scripts/orbit.py tools` 查看完整参数。工具参数中的 `space` 是 1 至 3，默认 1。操作时指定 `tab`，省略则使用该空间当前页。页面引用形如 `@123-4`，导航或文档更新后请重新获取快照。
